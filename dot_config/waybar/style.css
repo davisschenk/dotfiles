@@ -1,0 +1,77 @@
+@define-color base     rgba(22, 25, 28, 0.62);
+@define-color surface  rgba(60, 66, 73, 0.55);
+@define-color overlay  #575d62;
+@define-color subtext  #9d9e9c;
+@define-color text     #cbcac5;
+@define-color snow     #e6e5e0;
+@define-color ice      #a9bccb;
+@define-color rust     #b9837e;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans";
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+  background: @base;
+  border: 1px solid rgba(169, 188, 203, 0.12);
+  border-radius: 10px;
+  padding: 0 12px;
+  margin: 0 2px;
+}
+
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  color: @overlay;
+  padding: 0 6px;
+  background: transparent;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  color: @ice;
+}
+
+#workspaces button:hover {
+  color: @snow;
+  background: @surface;
+  border-radius: 8px;
+}
+
+#window {
+  color: @subtext;
+}
+
+window#waybar.empty #window {
+  background: transparent;
+  border-color: transparent;
+}
+
+#clock {
+  color: @snow;
+  font-weight: bold;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+  color: @rust;
+}
+
+tooltip {
+  background: rgba(17, 19, 22, 0.95);
+  border: 1px solid @overlay;
+  border-radius: 10px;
+  color: @text;
+}
