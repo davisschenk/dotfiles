@@ -1,2 +1,10 @@
 install.sh
 README.md
+
+{{ if not (lookPath "Hyprland") }}
+.config/hypr
+.config/waybar
+.config/kitty
+.config/mako
+.config/fuzzel
+{{ end }}

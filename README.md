@@ -26,6 +26,10 @@ the clone (`chezmoi --source="$PWD" init --apply`) — no separate clone step.
 - `dot_claude/skills/` → `~/.claude/skills/` — empty (kept via `.chezmoikeep`), for personal
   skills to be added here directly so they sync across machines. Distinct from
   plugin/marketplace-installed skills, which aren't dotfiles-managed.
+- `dot_config/{hypr,waybar,kitty,mako,fuzzel}/` — Hyprland desktop ("alpine" palette, taken from
+  the wallpaper Nix installs at `/etc/wallpaper.jpg`) for the `cypress` workstation
+  ([nixos-homelab `hosts/cypress`](https://github.com/davisschenk/nixos-homelab/tree/master/hosts/cypress)).
+  `.chezmoiignore` skips it wherever Hyprland isn't installed, so Coder workspaces never receive it.
 
 Deliberately does **not** manage `~/.gitconfig` — in the Coder workspace, git identity is set
 dynamically per workspace owner by the template itself.
