@@ -18,6 +18,16 @@ alias gp='git push'
 alias gl='git log --oneline --graph --decorate'
 alias gd='git diff'
 
+copy() {
+  local clip
+  if command -v wl-copy >/dev/null 2>&1 && [[ -n $WAYLAND_DISPLAY ]]; then clip=(wl-copy)
+  elif command -v xclip >/dev/null 2>&1 && [[ -n $DISPLAY ]]; then clip=(xclip -selection clipboard)
+  elif command -v pbcopy >/dev/null 2>&1; then clip=(pbcopy)
+  else echo "copy: no clipboard tool available" >&2; return 1
+  fi
+  if (( $# )); then cat -- "$@" | "${clip[@]}"; else "${clip[@]}"; fi
+}
+
 # Guarded: devcontainer/Coder workspaces don't always have every one of
 # these tools on PATH, and an unguarded eval/source of a missing or
 # too-old binary (e.g. Debian bookworm's fzf predates --zsh) crashes the
