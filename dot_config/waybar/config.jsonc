@@ -1,5 +1,5 @@
 {
-  "layer": "top",
+  "layer": "overlay",
   "position": "top",
   "height": 34,
   "margin-top": 8,
@@ -11,7 +11,7 @@
   "modules-right": ["cpu", "memory", "pulseaudio", "network", "tray"],
   "hyprland/workspaces": {
     "format": "{icon}",
-    "format-icons": { "active": "", "default": "", "empty": "" },
+    "format-icons": { "active": "", "default": "", "empty": "" },
     "persistent-workspaces": { "*": 5 }
   },
   "hyprland/window": { "max-length": 60, "separate-outputs": true },
@@ -20,17 +20,17 @@
     "format-alt": "{:%A, %B %d}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
-  "cpu": { "format": "  {usage}%", "interval": 5 },
-  "memory": { "format": "  {percentage}%", "interval": 10 },
+  "cpu": { "format": "󰻠  {usage}%", "interval": 5 },
+  "memory": { "format": "󰍛  {percentage}%", "interval": 10 },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
-    "format-muted": "  muted",
-    "format-icons": { "default": ["", "", ""] },
+    "format-muted": "󰝟  muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "on-click": "pavucontrol"
   },
   "network": {
     "format-ethernet": "󰈀",
-    "format-wifi": "  {essid}",
+    "format-wifi": "󰖩  {essid}",
     "format-disconnected": "󰤭",
     "tooltip-format": "{ifname}  {ipaddr}"
   },
